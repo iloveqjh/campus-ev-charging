@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>充电运营工作台 · 校园充电</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">跳到工作台</a>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>校园充电</span>
+    </div>
+    <nav aria-label="运营工作台">
+      <a href="#stations" data-view="stations" aria-current="page"><span class="nav-icon station-icon" aria-hidden="true"></span>站点与枪口</a>
+      <a href="#orders" data-view="orders"><span class="nav-icon order-icon" aria-hidden="true"></span>充电订单</a>
+      <a href="#events" data-view="events"><span class="nav-icon event-icon" aria-hidden="true"></span>设备事件</a>
+      <a href="#exceptions" data-view="exceptions"><span class="nav-icon exception-icon" aria-hidden="true"></span>异常</a>
+    </nav>
+    <a class="driver-link" href="/">驾驶人演示 <span aria-hidden="true">↗</span></a>
+  </aside>
+
+  <main class="workspace" id="workspace" tabindex="-1">
+    <header class="workspace-header">
+      <div>
+        <span class="environment">本地模拟</span>
+        <h1>充电运营工作台</h1>
+        <p>枪口、订单和计量均为模拟数据，演示订单免费。</p>
+      </div>
+      <div id="refresh-controls" class="refresh-controls" hidden>
+        <button type="button" id="refresh">刷新数据</button>
+        <span id="updated-at"></span>
+      </div>
+    </header>
+
+    <p id="notice" class="notice" role="status">正在检查运营演示会话…</p>
+
+    <section id="session-card" class="session-card" aria-labelledby="session-title" hidden>
+      <h2 id="session-title">进入运营工作台</h2>
+      <p>启用本机运营身份后，可以查看所有模拟订单和枪口状态。</p>
+      <button type="button" class="primary" id="start-session">开启运营演示</button>
+    </section>
+
+    <section id="dashboard" aria-label="运营数据" hidden>
+      <div class="metrics" aria-label="运营概况">
+        <a class="metric metric-accent" href="#stations">
+          <span>可用枪口</span><strong id="available-count">—</strong>
+        </a>
+        <a class="metric" href="#orders">
+          <span>进行中的订单</span><strong id="active-count">—</strong>
+        </a>
+        <a class="metric" href="#exceptions">
+          <span>离线或故障枪口</span><strong id="down-count">—</strong>
+        </a>
+        <a class="metric" href="#exceptions">
+          <span>失败或待确认订单</span><strong id="exception-count">—</strong>
+        </a>
+      </div>
+
+      <details class="pricing-panel" id="pricing-panel">
+        <summary data-view="pricing"><span class="nav-icon pricing-icon" aria-hidden="true"></span>费率试算</summary>
+        <div id="pricing-content"></div>
+      </details>
+
+      <section id="records" class="records" aria-labelledby="view-heading">
+        <header class="records-header">
+          <div>
+            <h2 id="view-heading" tabindex="-1">站点与枪口</h2>
+            <p id="record-count" class="record-count" role="status"></p>
+          </div>
+          <div class="filters" role="search" aria-label="筛选运营记录">
+            <label class="visually-hidden" for="search">搜索当前视图</label>
+            <input id="search" type="search" placeholder="搜索站点或枪口" autocomplete="off">
+            <label class="visually-hidden" for="status-filter">筛选状态</label>
+            <select id="status-filter"></select>
+          </div>
+        </header>
+        <div id="record-content"></div>
+      </section>
+    </section>
+    <noscript>请启用 JavaScript 以访问模拟运营数据。</noscript>
+  </main>
+</body>
+</html>

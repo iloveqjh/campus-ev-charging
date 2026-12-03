@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132e29">
+  <title>校园充电 · 驾驶人</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="校园充电首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>校园充电</span>
+      </a>
+      <a class="topbar-link" href="/admin">运营工作台 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div>
+        <p class="environment"><span aria-hidden="true"></span>本地模拟</p>
+        <h1 id="page-title">给车辆充电</h1>
+        <p class="intro">枪口、身份与电量均为演示数据。</p>
+      </div>
+      <button class="button secondary refresh" type="button" id="refresh-button">
+        <span aria-hidden="true">↻</span> 刷新
+      </button>
+    </section>
+
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <div class="page-layout">
+      <div class="stack">
+        <section class="card identity" aria-labelledby="identity-title">
+          <details id="identity-details" open>
+            <summary>
+              <span id="identity-title">演示身份</span>
+              <span id="identity-current" class="muted">请选择</span>
+            </summary>
+            <div class="identity-options" role="group" aria-label="选择演示身份">
+              <button type="button" data-persona="campus" aria-pressed="false">校内白名单</button>
+              <button type="button" data-persona="staff" aria-pressed="false">教职工</button>
+              <button type="button" data-persona="visitor" aria-pressed="false">校外人员</button>
+            </div>
+          </details>
+        </section>
+
+        <section class="card station-card" aria-labelledby="stations-title">
+          <div class="card-heading">
+            <h2 id="stations-title">充电枪口</h2>
+            <span class="muted" id="connector-context"></span>
+          </div>
+          <div class="station-list" id="connector-list">
+            <p class="empty">正在加载枪口…</p>
+          </div>
+          <div class="quote-area" id="quote-area">
+            <div class="quote-line">
+              <div>
+                <p class="quote-label">本次应收</p>
+                <p id="quote-detail" class="muted">选择演示身份后查看</p>
+              </div>
+              <p id="quote-amount" class="amount" aria-live="polite">—</p>
+            </div>
+            <button class="button primary" type="button" id="start-button" disabled>模拟启动</button>
+            <p class="action-hint" id="start-hint"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card order-card" id="current-order" aria-labelledby="order-title">
+          <div class="card-heading">
+            <h2 id="order-title" tabindex="-1">充电进度</h2>
+            <span id="order-status" class="status" aria-live="polite" hidden></span>
+          </div>
+          <p id="order-empty" class="empty">有进行中的订单时会显示在这里。</p>
+          <div id="order-content" hidden>
+            <p class="order-connector" id="order-connector"></p>
+            <dl class="metrics">
+              <div>
+                <dt>已充电量</dt>
+                <dd>
+                  <span id="order-energy">—</span>
+                  <span id="order-energy-hint" class="metric-hint" hidden>结束后回传电量。</span>
+                </dd>
+              </div>
+              <div>
+                <dt>应收</dt>
+                <dd id="order-payable">—</dd>
+              </div>
+            </dl>
+            <p id="order-message" class="muted order-message" role="status"></p>
+            <button class="button secondary" type="button" id="stop-button" hidden>模拟结束</button>
+          </div>
+        </section>
+
+        <section class="card history-card" aria-labelledby="history-title">
+          <div class="card-heading">
+            <h2 id="history-title">我的订单</h2>
+          </div>
+          <div id="history-list"><p class="empty">选择演示身份后查看。</p></div>
+        </section>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript 以使用充电演示。</noscript>
+  </main>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-description"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" value="cancel" autofocus>返回</button>
+        <button class="button primary" id="confirm-start" value="start" hidden>确认启动</button>
+        <button class="button primary" id="confirm-stop" value="stop" hidden>确认结束</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
